@@ -1,210 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
 <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>montyver.se</title>
     <style>
-    g { color:#33cc33; }
-    w { color:#ff6666; }
-    y { color:#e6e600; }
-      
-	.aligned {
-		    position: absolute;
-		    left: 50%;
-	    	transform: translate(-50%, 0%);
+    /* colors: <g> green, <w> red, <y> yellow */
+    g { color: #33cc33; }
+    w { color: #ff6666; }
+    y { color: #e6e600; }
+    b { color: #ffffff; }
+    a { color: aqua; text-decoration: none; }
+
+    /* the page: one column, 80 characters wide, shrinks on phones */
+    body {
+        max-width: 80ch;
+        margin: 0 auto;
+        padding: 2em 1ch;
+        font-family: monospace;
+        font-size: 13px;
+        line-height: 1.2;
+        color: white;
+        background-color: #101013;
     }
 
-    .tab div        { display: none;  }
-    .tab div:target { display: block; }
-      
-    .logo a {
-        color: white;
+    /* the logo: the ONLY place where spaces matter */
+    .logo {
+        width: max-content;
+        margin: 0 auto;
+        font-size: min(13px, 1.9vw);
     }
-	a {
-        text-decoration: none;
-        color: aqua;
-    }
-	body { 
-        white-space: pre; 
-        font-family: monospace;
-        color: white;
-        background-color:#101013;
-    }
+
     .menu {
         display: flex;
-        align-items: center;
-        list-style: none;
-        margin: 0;
-        padding: 0;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        gap: 0 2ch;
         border: 3px solid green;
     }
-    li {
-        flex-grow: 1;
-        text-align: center;
-    }
-    h1 a { color: #aaaaaa }
-    li a { color: #aaaaaa }
-    b { color: #FFFFFF }
+    .menu a, h1 a { color: #aaaaaa; }
 
-    #footer {
-        positio: absolute;
-        bottom: 0;
-    }
-        
+    /* only the section you clicked is shown */
+    section { display: none; }
+    section:target { display: block; }
+
+    /* text: the browser wraps and justifies it */
+    p { text-align: justify; }
+    .center { text-align: center; }
+    .in { margin-left: 3ch; margin-right: 3ch; }
+    .qa { padding-left: 3ch; text-indent: -3ch; }
+
+    /* lists */
+    ul { list-style: "• "; padding-left: 4ch; }
+
+    /* two columns: <dt> left, <dd> right */
+    dl { display: grid; grid-template-columns: max-content 1fr; gap: 0 1ch; margin-left: 3ch; }
+    dd { margin: 0; }
+
+    footer { margin-top: 5em; text-align: center; }
     </style>
 </head>
-<body><div class="aligned">
-	    
-                    Hi I'm Monty! <y>Site under construction...</y>                 
+<body>
 
-                  Text doesn't fit the screen? Turn your phone.
-<index id="HOME"/><a href=#HOME><center>                         __                                                     
-  ____     ____   ___  _/  |_  ___ __ ___   ___  ____ _______    ______  ____   
-,¯    ¯\  /¯ _¯\ |   ¯\\   __\<   Y  |\  \ /  /_/ __¯\\_  __ \  /¯¯___/_/ __¯\  
-|  Y Y  \(  (_) )|  .  \|  |  '\___  | \  V  / \  ___/ |  | )/  \___  \\  ___/  
-|__|_|  / \____/ |__|  /|__|   / ____|  \___/   \___  >|__| ' O / ____/ \___  > 
-¯¯¯ ¯ )/   ¯¯¯¯   ¯¯¯)/  ¯¯    \(¯¯¯¯     ¯      ¯¯¯)/          \(¯¯¯¯   ¯¯¯)/  
-      '              ´          '                   ´            '          ´   
-</center></a><div1><ul class="menu">
-  <li><a href="#WHOAMI">WHO<b>AM</b>I?</a></li>
-  <li><a href="#WHATIDO">WHAT<b>I</b>DO?</a></li>
-  <li><a href="#HELPDOMORE">HELP<b>DO</b>MORE!</a></li>
-  <li><a href="#WHERETOGO">WHERE<b>TO</b>GO?</a></li>
-  <li><a href="#REACHMENOW">REACH<b>ME</b>NOW!</a></li>
-</ul></div1><div class="tab"><div id="WHOAMI"/><h1><a href="#HOME">#WHO<b>AM</b>I?</a></h1><whoami><center>Oi! I'm Monty!</center>
-To many's surprise my name is Jakub Medyński. Born in Gdańsk, Poland, raised in
-Stockholm, Sweden. It's hard to summarize one's life in couple sentences, yet 
-here's my try on my origin:
+<p class="center">Hi I'm Monty! <y>Site under construction...</y></p>
+<p class="center">Text doesn't fit the screen? Turn your phone.</p>
 
-   Since a kid I've been filled with love to nature and sound thanks to my 
-   amazing parents who love travels, trekking,  organized events, singing,  
-   music, and all that with our big family of friends.  My programming has 
-   been diversified with countless actions like karate, swimming, computer  
-   club,  chess, cooking,  biking, football,  climbing, painting, and much 
-   more. Yet nothing stuck to as much as dancing, music, scouting and LEGO.
-   I give all the gratitude to the  <b>EPIC</b>  teachers who shaped my path with 
-   patience and belief, and who, despite my stubbornness and disobedience,
-   gave me chance after chance to gather more  and more experience. Thanks
-   to all other people,  who constantly probed my own understanding of the 
-   world.  Who pushed me towards formulation of questions, which I've ever 
-   since than been seeking answers too.  After round 30  cycles around the 
-   earth,  I've tried myself within another endless amount of disciplines, 
-   which of computer science,  group dynamics, trance, and ecocentrism has 
-   caught my attention for the moment. Setting my class description in the
-   game of life to: 
+<a href="#HOME"><pre class="logo">
+                         __
+  ____     ____   ___  _/  |_  ___ __ ___   ___  ____ _______    ______  ____
+,¯    ¯\  /¯ _¯\ |   ¯\\   __\&lt;   Y  |\  \ /  /_/ __¯\\_  __ \  /¯¯___/_/ __¯\
+|  Y Y  \(  (_) )|  .  \|  |  '\___  | \  V  / \  ___/ |  | )/  \___  \\  ___/
+|__|_|  / \____/ |__|  /|__|   / ____|  \___/   \___  &gt;|__| ' O / ____/ \___  &gt;
+¯¯¯ ¯ )/   ¯¯¯¯   ¯¯¯)/  ¯¯    \(¯¯¯¯     ¯      ¯¯¯)/          \(¯¯¯¯   ¯¯¯)/
+      '              ´          '                   ´            '          ´
+</pre></a>
 
-   <i>Bard Hacker Scout Exorcist</i>, or leaving more to imagination – <i>a wizard</i>.
-
-   Main skills of greater magnitude: 
-     • Teleportation (appearing in the perfect time in the right place)
-     • Invisibility  (fluorescent colored jacket and other shiny objects)
-     • Manifestation (asking for whatever is needed and making something 
-                      out of nothing)
-     • Focus         (being able to navigate the attention of the 
-                      surrounding)
+<nav class="menu">
+    <a href="#WHOAMI">WHO<b>AM</b>I?</a>
+    <a href="#WHATIDO">WHAT<b>I</b>DO?</a>
+    <a href="#HELPDOMORE">HELP<b>DO</b>MORE!</a>
+    <a href="#WHERETOGO">WHERE<b>TO</b>GO?</a>
+    <a href="#REACHMENOW">REACH<b>ME</b>NOW!</a>
+</nav>
 
 
-<center><b><g>BE PREPARED! – Robert Baden-Powell</b></g>   </center></whoami></div><div
-id="WHATIDO"/><h1><a href="#HOME">#WHAT<b>I</b>DO?</a></h1><whatido>    Dancing thought the world sharing unconditional love and joy wherever I 
-    appear.   In belief that  everything  can live in  harmony with help of 
-    setting example by oneself. We are provided with abundance by earth, in
-    all fields. All that has to be done is sharing it. So thence my current 
-    mission  –  maintaining safe space for the surrounding to grow to their
-    own conclusions. Sometimes pushing people that I love to reach our full
-    potential faster,  but only a messure to improve  my  own communication 
-    skills.
+<section id="WHOAMI">
+<h1><a href="#HOME">#WHO<b>AM</b>I?</a></h1>
 
-    As a side project working  on  gathering  and  developing  methods  for 
-    overwriting fear and traumatic programs  –  building courage and  self-
-    love.
+<p class="center">
+    Oi! I'm Monty!
+</p>
 
-    Right now my  main occupation  is  to find my ways to maintain  balance
-    within myself, and remove as many distractions from my life as possible.
-    I seek this in partnership, meditation and my own mantras to be able to
-    remember which values and guidelines I want to follow.
+<p>
+    To many's surprise my name is Jakub Medyński. Born in Gdańsk, Poland, raised in
+    Stockholm, Sweden. It's hard to summarize one's life in couple sentences, yet here's
+    my try on my origin:
+</p>
 
+<p class="in">
+    Since a kid I've been filled with love to nature and sound thanks to my amazing
+    parents who love travels, trekking, organized events, singing, music, and all that
+    with our big family of friends. My programming has been diversified with countless
+    actions like karate, swimming, computer club, chess, cooking, biking, football,
+    climbing, painting, and much more. Yet nothing stuck to as much as dancing, music,
+    scouting and LEGO. I give all the gratitude to the <b>EPIC</b> teachers who shaped
+    my path with patience and belief, and who, despite my stubbornness and disobedience,
+    gave me chance after chance to gather more and more experience. Thanks to all other
+    people, who constantly probed my own understanding of the world. Who pushed me
+    towards formulation of questions, which I've ever since than been seeking answers
+    too. After round 30 cycles around the earth, I've tried myself within another
+    endless amount of disciplines, which of computer science, group dynamics, trance,
+    and ecocentrism has caught my attention for the moment. Setting my class description
+    in the game of life to:
+</p>
+
+<p class="in">
+    <i>Bard Hacker Scout Exorcist</i>, or leaving more to imagination – <i>a wizard</i>.
+</p>
+
+<p class="in">
+    Main skills of greater magnitude:
+</p>
+
+<dl>
+    <dt>• Teleportation</dt> <dd>(appearing in the perfect time in the right place)</dd>
+    <dt>• Invisibility</dt> <dd>(fluorescent colored jacket and other shiny objects)</dd>
+    <dt>• Manifestation</dt> <dd>(asking for whatever is needed and making something out of nothing)</dd>
+    <dt>• Focus</dt> <dd>(being able to navigate the attention of the surrounding)</dd>
+</dl>
+
+<p class="center">
+    <b><g>BE PREPARED! – Robert Baden-Powell</g></b>
+</p>
+</section>
+
+
+<section id="WHATIDO">
+<h1><a href="#HOME">#WHAT<b>I</b>DO?</a></h1>
+
+<p>
+    Dancing thought the world sharing unconditional love and joy wherever I appear. In
+    belief that everything can live in harmony with help of setting example by oneself.
+    We are provided with abundance by earth, in all fields. All that has to be done is
+    sharing it. So thence my current mission – maintaining safe space for the
+    surrounding to grow to their own conclusions. Sometimes pushing people that I love
+    to reach our full potential faster, but only a messure to improve my own
+    communication skills.
+</p>
+
+<p>
+    As a side project working on gathering and developing methods for overwriting fear
+    and traumatic programs – building courage and self-love.
+</p>
+
+<p>
+    Right now my main occupation is to find my ways to maintain balance within myself,
+    and remove as many distractions from my life as possible. I seek this in
+    partnership, meditation and my own mantras to be able to remember which values and
+    guidelines I want to follow.
+</p>
+
+<p>
     <g>KEYWORD OBSERVATIONS:</g>
+</p>
 
-    Plan before acting – Saves energy, time and resources.
-    Fixing things      – Don't act on first idea, let it sink, and look for 
-                         simplest solution.
-    Silence            – Helps to observe and understand world around us.
-    Music is the key   – Is most universal way to tune connect with other
-                         beings. Everything is a wavelenght,  so being able 
-                         to manipulate soundswaves helps one understand the
-                         world around them.
+<dl>
+    <dt>Plan before acting</dt> <dd>– Saves energy, time and resources.</dd>
+    <dt>Fixing things</dt> <dd>– Don't act on first idea, let it sink, and look for simplest solution.</dd>
+    <dt>Silence</dt> <dd>– Helps to observe and understand world around us.</dd>
+    <dt>Music is the key</dt> <dd>– Is most universal way to tune connect with other beings. Everything is a wavelenght, so being able to manipulate soundswaves helps one understand the world around them.</dd>
+</dl>
+</section>
 
-    </whatido></div><div id="HELPDOMORE"/><h1><a href="#HOME">#HELP<b>DO</b>MORE!</a></h1><helpdomore>
-    <y>Q</y>: How to help?
+
+<section id="HELPDOMORE">
+<h1><a href="#HOME">#HELP<b>DO</b>MORE!</a></h1>
+
+<p class="qa">
+    <y>Q</y>: How to help?<br>
     <g>A:</g> Share whatever you got, with whomever needs it!
+</p>
 
-    <y>Q</y>: But I don't have anything to share, what can I do?
-    <g>A:</g> You always can gift love! As much as a simple smile or a kind word can 
-       be enough to break a loop and free one's mind. Another suggestion is to 
-       ask other being for help. That creates opportunities for them to share.
-       <i>Sharing for isn't only about giving, it's as well receiving, keepin the 
-       energy in balance.</i>
+<p class="qa">
+    <y>Q</y>: But I don't have anything to share, what can I do?<br>
+    <g>A:</g> You always can gift love! As much as a simple smile or a kind word can be
+    enough to break a loop and free one's mind. Another suggestion is to ask other being
+    for help. That creates opportunities for them to share. <i>Sharing for isn't only
+    about giving, it's as well receiving, keepin the energy in balance.</i>
+</p>
 
-    <y>Q</y>: How do I know who needs what?
-    <g>A:</g> Observer and ask. Sometimes you can feel(see, hear, smell, etc) what
-       other beings need, and if you're not sure you can always ask!
+<p class="qa">
+    <y>Q</y>: How do I know who needs what?<br>
+    <g>A:</g> Observer and ask. Sometimes you can feel(see, hear, smell, etc) what other
+    beings need, and if you're not sure you can always ask!
+</p>
 
-    <y>Q</y>: Other being don't accept my help, why?
-    <g>A:</g> Often we try to help in our own way, not really trying to understand 
-       the need of other being. Simple misunderstanding can lead to conflicts.
-       Listen carefully and try to figure out together what you want.
+<p class="qa">
+    <y>Q</y>: Other being don't accept my help, why?<br>
+    <g>A:</g> Often we try to help in our own way, not really trying to understand the
+    need of other being. Simple misunderstanding can lead to conflicts. Listen carefully
+    and try to figure out together what you want.
+</p>
 
-    <y>Q</y>: How can I help you personally?
+<p class="qa">
+    <y>Q</y>: How can I help you personally?<br>
     <g>A:</g> Everything runs on some nutrition, my is simply joy. I'm rich in the
-       currency of time yet sometimes I've to spend it on gathering resources. 
-       If you know that you have enough for yourself and would like to share
-       some of your resources just reach me, or choose yourself:
+    currency of time yet sometimes I've to spend it on gathering resources. If you know
+    that you have enough for yourself and would like to share some of your resources
+    just reach me, or choose yourself:
+</p>
 
-       <center><a href="https://www.paypal.com/donate/?hosted_button_id=63ZG6G2CM48JQ">[PayPal]</a> <a href="https://revolut.me/montyverse/">[Revolut]</a> [Bitcoin] <monthly payment></center>
+<p class="center">
+    <a href="https://www.paypal.com/donate/?hosted_button_id=63ZG6G2CM48JQ">[PayPal]</a>
+    <a href="https://revolut.me/montyverse/">[Revolut]</a> [Bitcoin]
+</p>
 
-       <i>Please consider donating at least one charity with spare money which 
-       you would spend on sweets or other non-vital purchases.</i>
+<p class="in">
+    <i>Please consider donating at least one charity with spare money which you would
+    spend on sweets or other non-vital purchases.</i>
+</p>
 
-       One suggestion is a charity supported by one of my favorite content
-       creators <a href="https://www.youtube.com/watch?v=j9-GRugP9pU">Peter Hadfield aka potholer54</a> – <a href="https://healthinharmony.org/donate-today/">Health in Harmony</a>
+<p class="in">
+    One suggestion is a charity supported by one of my favorite content creators <a
+    href="https://www.youtube.com/watch?v=j9-GRugP9pU">Peter Hadfield aka potholer54</a>
+    – <a href="https://healthinharmony.org/donate-today/">Health in Harmony</a>
+</p>
+
+<p class="in">
+    I need some help with maintaining the website, I like the format yet it could be
+    more adaptive, so just message me if you want to contribute. The project is on <a
+    href="https://github.com/montyverse/montyverse.github.io">GitHub</a> so you can look
+    thorught it yourself and suggest some changes.
+</p>
+</section>
 
 
-       I need some help with maintaining the website, I like the format yet it
-       could be more adaptive, so just message me if you want to contribute. 
-       The project is on <a href="https://github.com/montyverse/montyverse.github.io">GitHub</a> so you can look thorught it yourself and 
-       suggest some changes.
+<section id="WHERETOGO">
+<h1><a href="#HOME">#WHERE<b>TO</b>GO?</a></h1>
 
-</helpdomore></div><div id="WHERETOGO"/><h1><a href="#HOME">#WHERE<b>TO</b>GO?</a></h1><wheretogo>    <b>Here is list of some of my favourite places I've visited so far:</b>
-        • Free gatherings and festivals, working as a volunteer! Strong 10/10
-        • Canary Islands, Spain
-        • Southern Portugal, all along the coast.
-        • Make Music Day, 21 June – 120 countries, specially France, Montpellier.
-        • Open Communities accepting Volunteers, best place to pick up life
-          lasting skills and friends.
-        • Rainbow Gatherings, all around the world.
-        • Barcelona, talk to jugglers/flow artists and join them.
-        • You see someone doing something you'd like to try, just ask them!
+<p>
+    <b>Here is list of some of my favourite places I've visited so far:</b>
+</p>
 
+<ul>
+    <li>Free gatherings and festivals, working as a volunteer! Strong 10/10</li>
+    <li>Canary Islands, Spain</li>
+    <li>Southern Portugal, all along the coast.</li>
+    <li>Make Music Day, 21 June – 120 countries, specially France, Montpellier.</li>
+    <li>Open Communities accepting Volunteers, best place to pick up life lasting skills and friends.</li>
+    <li>Rainbow Gatherings, all around the world.</li>
+    <li>Barcelona, talk to jugglers/flow artists and join them.</li>
+    <li>You see someone doing something you'd like to try, just ask them!</li>
+</ul>
+
+<p>
     <b>Where I've been seen lately:</b>
-        • Stockholm, Sweden.
-        • RaveOnTruck, Gdańsk.
-        • Canary Islands
-        • Japan (o^▽^o) 
-        • Passing by Athens, Addis Ababa and Shanghai.
-        • Lithuania, many festivals and gatherings.
-        • Festivals in Poland.
-        • Gatherings in Lithuania
-        • Tenerife, Spain
-        • World Rainbow Gathering, Ivory Coast
+</p>
 
+<ul>
+    <li>Stockholm, Sweden.</li>
+    <li>RaveOnTruck, Gdańsk.</li>
+    <li>Canary Islands</li>
+    <li>Japan (o^▽^o)</li>
+    <li>Passing by Athens, Addis Ababa and Shanghai.</li>
+    <li>Lithuania, many festivals and gatherings.</li>
+    <li>Festivals in Poland.</li>
+    <li>Gatherings in Lithuania</li>
+    <li>Tenerife, Spain</li>
+    <li>World Rainbow Gathering, Ivory Coast</li>
+</ul>
+
+<p>
     <b>Where to see me:</b>
-        ‣ Jun     – Stockholm, Sweden
-        ‣ Jul-Aug – Festivals, Gatherings and Parties in Central Europe
+</p>
 
-    </wheretogo></div><div id="REACHMENOW"/><h1><a href="#HOME">#REACH<b>ME</b>NOW!</a></h1><reachmenow>
-    Every tool can be used to advantage, yet if used improperly it can do 
-    damage. That should explain my choose of platforms. It might take me a
-    while until I get connected to the grid next time, so write don't get
-    discouraged, just try again soon!
+<dl>
+    <dt>‣ Jun</dt> <dd>– Stockholm, Sweden</dd>
+    <dt>‣ Jul-Aug</dt> <dd>– Festivals, Gatherings and Parties in Central Europe</dd>
+</dl>
+</section>
 
-    <center><a href="https://t.me/montyverse">[TELEGRAM]</a> <a href="https://soundcloud.com/montyverse">[SOUNDCLOUD]</a> <a href="https://mixcloud.com/montyverse">[MIXCLOUD]</a> <a href="https://facebook.com/montyversefb">[FACEBOOK]<a/> <a href="https://instagram.com/montyver.se">[INSTAGRAM]<a/></br><a href="https://www.goabase.net/member/BDvhymVglE">[GOABASE]<a/> [EMAIL] <a href="https://github.com/montyverse">[GITHUB]</a><a href="https://suma-ev.social/@montyverse"> [MASTODON]</a></center></reachmenow></div>
-    <div></div>
-    </div> </body><footer>
-                 Last Update:  <g>2026/06/08 Stockholm, SE</g>
-</footer>
+
+<section id="REACHMENOW">
+<h1><a href="#HOME">#REACH<b>ME</b>NOW!</a></h1>
+
+<p>
+    Every tool can be used to advantage, yet if used improperly it can do damage. That
+    should explain my choose of platforms. It might take me a while until I get
+    connected to the grid next time, so write don't get discouraged, just try again
+    soon!
+</p>
+
+<p class="center">
+    <a href="https://t.me/montyverse">[TELEGRAM]</a>
+    <a href="https://soundcloud.com/montyverse">[SOUNDCLOUD]</a>
+    <a href="https://mixcloud.com/montyverse">[MIXCLOUD]</a>
+    <a href="https://facebook.com/montyversefb">[FACEBOOK]</a>
+    <a href="https://instagram.com/montyver.se">[INSTAGRAM]</a><br>
+    <a href="https://www.goabase.net/member/BDvhymVglE">[GOABASE]</a>
+    [EMAIL]
+    <a href="https://github.com/montyverse">[GITHUB]</a>
+    <a href="https://suma-ev.social/@montyverse">[MASTODON]</a>
+</p>
+</section>
+
+<footer>Last Update: <g>2026/06/08 Stockholm, SE</g></footer>
+
+</body>
+</html>
