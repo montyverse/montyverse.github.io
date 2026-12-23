@@ -12,6 +12,9 @@
     b { color: #ffffff; }
     a { color: aqua; text-decoration: none; }
 
+    /* always keep room for the scrollbar, so the page doesn't shift sideways */
+    html { scrollbar-gutter: stable; }
+
     /* the page: one column, 80 characters wide, shrinks on phones */
     body {
         max-width: 80ch;
@@ -31,17 +34,32 @@
         font-size: min(13px, 1.9vw);
     }
 
+    /* the menu: each link is a full button, the 1px gaps show the green behind */
     .menu {
         display: flex;
         flex-wrap: wrap;
-        justify-content: space-around;
-        gap: 0 2ch;
+        gap: 1px;
         border: 3px solid green;
+        background: green;
+    }
+    .menu a {
+        flex: 1 1 auto;
+        padding: 0.5em 1ch;
+        text-align: center;
+        background: #101013;
     }
     .menu a, h1 a { color: #aaaaaa; }
 
+    /* mouse over and open section = dark green */
+    .menu a:hover { background: #0b3d0b; color: white; }
+    body:has(#WHOAMI:target)     .menu a[href="#WHOAMI"],
+    body:has(#WHATIDO:target)    .menu a[href="#WHATIDO"],
+    body:has(#HELPDOMORE:target) .menu a[href="#HELPDOMORE"],
+    body:has(#WHERETOGO:target)  .menu a[href="#WHERETOGO"],
+    body:has(#REACHMENOW:target) .menu a[href="#REACHMENOW"] { background: #0b3d0b; color: white; }
+
     /* only the section you clicked is shown */
-    section { display: none; }
+    section { display: none; scroll-margin-top: 1000px; } /* the margin stops the jump on click */
     section:target { display: block; }
 
     /* text: the browser wraps and justifies it */
